@@ -201,7 +201,7 @@ export class ActionParameterHandler<T extends BaseDriver> {
       } else {
         try {
           return JSON.parse(value);
-        } catch (error) {
+        } catch {
           throw new ParameterParseJsonError(paramMetadata.name, value);
         }
       }

@@ -13,9 +13,7 @@ import { RoleChecker } from '../../RoleChecker';
 import { AuthorizationRequiredError } from '../../error/AuthorizationRequiredError';
 import { HttpError, NotFoundError } from '../../index';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const cookie = require('cookie');
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const templateUrl = require('template-url');
 
 /**
@@ -44,11 +42,9 @@ export class KoaDriver extends BaseDriver {
    * Initializes the things driver needs before routes and middleware registration.
    */
   initialize() {
-    // eslint-disable-next-line @typescript-eslint/no-var-requires
     const bodyParser = require('koa-bodyparser');
     this.koa.use(bodyParser());
     if (this.cors) {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const cors = require('@koa/cors');
       if (this.cors === true) {
         this.koa.use(cors());
@@ -323,6 +319,7 @@ export class KoaDriver extends BaseDriver {
 
         return resolve();
       }
+      // eslint-disable-next-line @typescript-eslint/prefer-promise-reject-errors
       return reject(error);
     });
   }
@@ -366,7 +363,7 @@ export class KoaDriver extends BaseDriver {
       if (!this.koa) {
         try {
           this.koa = new (require('koa'))();
-        } catch (e) {
+        } catch {
           throw new Error('koa package was not found installed. Try to install it: npm install koa@next --save');
         }
       }
@@ -383,7 +380,7 @@ export class KoaDriver extends BaseDriver {
       if (!this.router) {
         try {
           this.router = new (require('@koa/router'))();
-        } catch (e) {
+        } catch {
           throw new Error(
             '@koa/router package was not found installed. Try to install it: npm install @koa/router --save'
           );
@@ -400,7 +397,7 @@ export class KoaDriver extends BaseDriver {
   private loadMulter() {
     try {
       return require('@koa/multer');
-    } catch (e) {
+    } catch {
       throw new Error('@koa/multer package was not found installed. Try to install it: npm install @koa/multer --save');
     }
   }
