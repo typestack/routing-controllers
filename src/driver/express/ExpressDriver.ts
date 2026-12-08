@@ -13,9 +13,7 @@ import { getFromContainer } from '../../container';
 import { AuthorizationRequiredError } from '../../error/AuthorizationRequiredError';
 import { NotFoundError, RoutingControllersOptions } from '../../index';
 
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const cookie = require('cookie');
-// eslint-disable-next-line @typescript-eslint/no-var-requires
 const templateUrl = require('template-url');
 
 /**
@@ -41,7 +39,6 @@ export class ExpressDriver extends BaseDriver {
    */
   initialize() {
     if (this.cors) {
-      // eslint-disable-next-line @typescript-eslint/no-var-requires
       const cors = require('cors');
       if (this.cors === true) {
         this.express.use(cors());
@@ -189,7 +186,6 @@ export class ExpressDriver extends BaseDriver {
   /**
    * Registers all routes in the framework.
    */
-  // eslint-disable-next-line @typescript-eslint/no-empty-function
   registerRoutes() {}
 
   /**
@@ -433,9 +429,8 @@ export class ExpressDriver extends BaseDriver {
     if (require) {
       if (!this.express) {
         try {
-          // eslint-disable-next-line @typescript-eslint/no-var-requires
           this.express = require('express')();
-        } catch (e) {
+        } catch {
           throw new Error('express package was not found installed. Try to install it: npm install express --save');
         }
       }
@@ -450,7 +445,7 @@ export class ExpressDriver extends BaseDriver {
   protected loadBodyParser() {
     try {
       return require('body-parser');
-    } catch (e) {
+    } catch {
       throw new Error('body-parser package was not found installed. Try to install it: npm install body-parser --save');
     }
   }
@@ -461,7 +456,7 @@ export class ExpressDriver extends BaseDriver {
   protected loadMulter() {
     try {
       return require('multer');
-    } catch (e) {
+    } catch {
       throw new Error('multer package was not found installed. Try to install it: npm install multer --save');
     }
   }

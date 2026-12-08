@@ -5,7 +5,6 @@ import { KoaDriver } from './driver/koa/KoaDriver';
 import { MetadataArgsStorage } from './metadata-builder/MetadataArgsStorage';
 import { RoutingControllers } from './RoutingControllers';
 import { RoutingControllersOptions } from './RoutingControllersOptions';
-import { ValidationOptions } from 'class-validator';
 import { importClassesFromDirectories } from './util/importClassesFromDirectories';
 
 // -------------------------------------------------------------------------
@@ -196,7 +195,7 @@ export function createExecutor<T extends BaseDriver>(driver: T, options: Routing
 
   if (options.validation !== undefined) {
     driver.enableValidation = !!options.validation;
-    if (options.validation instanceof Object) driver.validationOptions = options.validation as ValidationOptions;
+    if (options.validation instanceof Object) driver.validationOptions = options.validation;
   } else {
     driver.enableValidation = true;
   }

@@ -4,8 +4,6 @@ import { ActionMetadataArgs } from '../src/metadata/args/ActionMetadataArgs';
 import { ControllerMetadataArgs } from '../src/metadata/args/ControllerMetadataArgs';
 import { ParamType } from '../src/metadata/types/ParamType';
 
-const expect = require('chakram').expect;
-
 describe('ActionParameterHandler', () => {
   const buildParamMetadata = (
     name: string = 'id',
@@ -67,7 +65,7 @@ describe('ActionParameterHandler', () => {
 
       const processedValue = await actionParameterHandler.handle(action, param);
 
-      expect(processedValue).to.be.eq(action.request.params.uuid);
+      expect(processedValue).toBe(action.request.params.uuid);
     });
 
     it('handle - should process string parameters, returns empty if a given string is empty', async () => {
@@ -83,7 +81,7 @@ describe('ActionParameterHandler', () => {
 
       const processedValue = await actionParameterHandler.handle(action, param);
 
-      expect(processedValue).to.be.eq(action.request.params.uuid);
+      expect(processedValue).toBe(action.request.params.uuid);
     });
 
     it('handle - should process number parameters', async () => {
@@ -99,7 +97,7 @@ describe('ActionParameterHandler', () => {
 
       const processedValue = await actionParameterHandler.handle(action, param);
 
-      expect(processedValue).to.be.eq(action.request.params.id);
+      expect(processedValue).toBe(action.request.params.id);
     });
 
     it('handle - undefined on empty object provided', async () => {
@@ -113,27 +111,24 @@ describe('ActionParameterHandler', () => {
 
       const processedValue = await actionParameterHandler.handle(action, param);
 
-      expect(processedValue).to.be.eq(undefined);
+      expect(processedValue).toBe(undefined);
     });
 
     it('handle - null provided', async () => {
-      try {
-        const param = buildParamMetadata('id', 'param', true);
-        const action = {
-          request: {
-            params: {
-              id: null,
-            },
+      const param = buildParamMetadata('id', 'param', true);
+      const action = {
+        request: {
+          params: {
+            id: null,
           },
-          response: {},
-        };
+        },
+        response: {},
+      };
 
-        await actionParameterHandler.handle(action, param);
-      } catch (error) {
-        expect(error.toString()).to.be.eq(
-          'ParamRequiredError: Parameter "id" is required for request on undefined undefined'
-        );
-      }
+      await expect(actionParameterHandler.handle(action, param)).rejects.toMatchObject({
+        name: 'ParamRequiredError',
+        message: 'Parameter "id" is required for request on undefined undefined',
+      });
     });
   });
   describe('negative', () => {
@@ -151,8 +146,8 @@ describe('ActionParameterHandler', () => {
         error = e;
       }
 
-      expect(error.toString()).to.contain('TypeError: Cannot read');
-      expect(error.toString()).to.contain("'uuid'");
+      expect(error.toString()).toContain('TypeError: Cannot read');
+      expect(error.toString()).toContain("'uuid'");
     });
 
     it('handle - throws error if the parameter is required, type file provided', async () => {
@@ -169,9 +164,9 @@ describe('ActionParameterHandler', () => {
         error = e;
       }
 
-      expect(error.httpCode).to.be.eq(400);
-      expect(error.name).to.be.eq('ParamRequiredError');
-      expect(error.message).to.be.eq('Uploaded file "uuid" is required for request on undefined undefined');
+      expect(error.httpCode).toBe(400);
+      expect(error.name).toBe('ParamRequiredError');
+      expect(error.message).toBe('Uploaded file "uuid" is required for request on undefined undefined');
     });
   });
 });
